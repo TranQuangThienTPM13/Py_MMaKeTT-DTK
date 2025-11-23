@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Đăng ký tài khoản người bán (MMK-52)</h2>
+<form id="registerForm">
+  <label>Username: <input name="username" required></label><br>
+  <label>Email: <input name="email" type="email" required></label><br>
+  <label>Phone: <input name="phone"></label><br>
+  <button type="submit">Đăng ký</button>
+</form>
+<div id="res"></div>
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const form = new FormData(e.target);
+  const r = await fetch('/api/register',{method:'POST', body: form});
+  const j = await r.json();
+  document.getElementById('res').innerText = JSON.stringify(j);
+});
+</script>
+{% endblock %}

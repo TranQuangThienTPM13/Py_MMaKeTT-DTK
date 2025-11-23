@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ Hàng Của Bạn</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <h1>🛒 Giỏ Hàng</h1>
+            <nav>
+                <a href="/" class="nav-link">Tiếp tục mua sắm</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container cart-layout">
+        <section class="cart-items" id="cart-items-container">
+            <p>Đang tải giỏ hàng...</p>
+        </section>
+
+        <section class="cart-summary">
+            <h3>Tổng Quan Đơn Hàng</h3>
+            
+            <div class="summary-row">
+                <span>Tạm tính (MMK-85):</span>
+                <span id="subtotal">0 đ</span>
+            </div>
+            
+            <div class="summary-row">
+                <span>Phí vận chuyển (MMK-83):</span>
+                <span id="shipping">0 đ</span>
+            </div>
+            
+            <div class="summary-row" style="color: green;">
+                <span>Giảm giá:</span>
+                <span id="discount">0 đ</span>
+            </div>
+
+            <div class="voucher-box">
+                <input type="text" id="voucher-code" placeholder="Mã giảm giá (nhập GIAM10)">
+                <button onclick="applyVoucher()">Áp Dụng</button>
+            </div>
+
+            <hr>
+            <div class="summary-row total">
+                <strong>Tổng cộng:</strong>
+                <strong id="final-total" style="color: #d35400; font-size: 1.2em;">0 đ</strong>
+            </div>
+
+            <a href="/checkout" class="checkout-btn" style="text-align:center; display:block; text-decoration:none;">Thanh Toán Ngay</a>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
