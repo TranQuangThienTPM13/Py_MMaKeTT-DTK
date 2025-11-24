@@ -19,7 +19,7 @@ def get_cart_details():
             cart_items.append({
                 "product": product,
                 "qty": item['qty'],
-                "variant_name": item.get('variant_name', ''), # EPIC 4: Tên biến thể
+                "variant_name": item.get('variant_name', ''),
                 "total_price": total_price
             })
 
@@ -62,13 +62,11 @@ def add_to_cart(product_id, qty=1, variant_id=None):
             return {"success": False, "message": f"Mẫu {variant['name']} đã hết hàng!"}
         variant_name = variant['name']
 
-    # Nếu sản phẩm + biến thể này đã có trong giỏ -> Cộng dồn số lượng
     for item in MOCK_CART:
         if item['product_id'] == product_id and item.get('variant_id') == variant_id:
             item['qty'] += qty
             return {"success": True, "message": "Đã cập nhật số lượng trong giỏ!"}
     
-    # Nếu chưa có -> Thêm mới
     MOCK_CART.append({
         'product_id': product_id, 
         'qty': qty, 
@@ -99,9 +97,8 @@ def apply_voucher_code(code):
         APPLIED_VOUCHER = code
         return True
     return False
-# --- DÁN THÊM ĐOẠN NÀY VÀO CUỐI FILE ---
 def clear_cart():
     """Làm sạch giỏ hàng sau khi thanh toán thành công"""
     global MOCK_CART, APPLIED_VOUCHER
-    MOCK_CART.clear() # Xóa sạch list
+    MOCK_CART.clear() 
     APPLIED_VOUCHER = None # Reset voucher

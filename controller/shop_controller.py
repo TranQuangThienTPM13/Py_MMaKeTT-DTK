@@ -11,7 +11,7 @@ def seller_page():
     return render_template('seller.html')
 
 @shop_bp.route('/admin')
-@shop_bp.route('/admin/') # Thêm dòng này để chấp nhận cả có và không có dấu /
+@shop_bp.route('/admin/') 
 def admin_page():
     return render_template('admin.html')
 
@@ -49,19 +49,16 @@ def approve_shop_api():
     try:
         data = request.json
         shop_id = data.get('id')
-        action = data.get('action') # 'approve' hoặc 'reject'
+        action = data.get('action') 
         
-        # DEBUG: In ra console để kiểm tra
         print(f"DEBUG: Đang xử lý Shop ID: {shop_id}, Action: {action}")
 
         status = 'active' if action == 'approve' else 'rejected'
         shop = approve_shop_status(shop_id, status)
         
-        # --- FIX LỖI Ở ĐÂY: Kiểm tra shop có tồn tại không trước khi truy cập ---
         if not shop:
             return jsonify({"message": f"Lỗi: Không tìm thấy Shop có ID {shop_id}"}), 404
 
-        # Chỉ lấy email khi chắc chắn shop tồn tại
         email = shop.get('email', 'Không có email') 
         notification = f"Đã gửi email thông báo {status} đến {email}"
         

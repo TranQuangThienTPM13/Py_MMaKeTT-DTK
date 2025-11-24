@@ -1,26 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Tự động nhận diện đang ở trang nào để chạy hàm tương ứng
     if (document.getElementById('search-button')) initHomePage();
     if (document.getElementById('admin-shop-list')) loadAdminShops();
     if (document.getElementById('cart-items-container')) loadCart();
     if (document.getElementById('checkout-items')) initCheckoutPage();
     
-    // Epic 6: Load thông báo người mua
     loadNotifications();
     
-    // Epic 7: Load thông báo người bán (nếu ở trang seller)
     if (document.getElementById('seller-noti-list')) {
         loadSellerNotifications();
         setInterval(loadSellerNotifications, 5000);
     }
 
-    // Epic 5: Trang thành công
     if (typeof ORDER_ID !== 'undefined') initOrderSuccessPage();
 });
-
-// ======================================================
-// PHẦN 1: TRANG CHỦ & TÌM KIẾM (EPIC 1 & 8)
-// ======================================================
 
 function initHomePage() {
     const searchBtn = document.getElementById('search-button');
@@ -54,9 +46,7 @@ async function fetchProducts() {
     } catch (e) { console.error(e); }
 }
 
-// HÀM VẼ THẺ SẢN PHẨM (CẬP NHẬT EPIC 8: THÊM LINK CHI TIẾT)
 function renderProductCardHTML(p) {
-    // Lưu ý dòng <a href="/product/${p.id}"> : Đây chính là link sang trang chi tiết
     return `
         <div class="product-card">
             <h4><a href="/product/${p.id}" style="text-decoration:none; color:#2c3e50;">${p.name}</a></h4>
@@ -84,30 +74,22 @@ function renderList(products, elementId) {
         el.innerHTML = products.map(p => renderProductCardHTML(p)).join('');
     }
 }
-
-// ======================================================
-// PHẦN 2: GIỎ HÀNG & MUA HÀNG (EPIC 3 & 4 & 5)
-// ======================================================
-
-// Biến dùng chung cho Modal
 let currentProduct = null;
 let selectedVariantId = null;
 
 async function addToCart(productId) {
-    // Epic 4: Check biến thể trước khi thêm
     try {
         const res = await fetch(`/api/product/${productId}`);
         const product = await res.json();
         
         if (product.variants && product.variants.length > 0) {
-            openProductModal(product); // Có biến thể -> Mở Modal
+            openProductModal(product); 
         } else {
-            submitAddToCart(productId, 1, null); // Không biến thể -> Thêm luôn
+            submitAddToCart(productId, 1, null); 
         }
     } catch (e) { console.error(e); }
 }
 
-// Logic Modal (Epic 4)
 function openProductModal(product) {
     currentProduct = product;
     selectedVariantId = null;
@@ -141,12 +123,10 @@ function openProductModal(product) {
     document.getElementById('product-modal').classList.remove('hidden');
 }
 
-// Đóng modal
 if(document.querySelector('.close-modal')) {
     document.querySelector('.close-modal').onclick = () => document.getElementById('product-modal').classList.add('hidden');
 }
 
-// Nút xác nhận trong modal
 if(document.getElementById('confirm-add-btn')) {
     document.getElementById('confirm-add-btn').onclick = () => {
         if (!selectedVariantId) return alert("Vui lòng chọn phân loại!");
@@ -156,7 +136,6 @@ if(document.getElementById('confirm-add-btn')) {
     };
 }
 
-// Hàm gửi API thêm vào giỏ
 async function submitAddToCart(productId, qty, variantId) {
     try {
         const res = await fetch('/api/cart/add', {
@@ -178,7 +157,6 @@ function showToast(message, isError = false) {
     }
 }
 
-// Logic trang Giỏ hàng (Load cart)
 async function loadCart() {
     try {
         const res = await fetch('/api/cart');
@@ -232,9 +210,6 @@ async function removeCartItem(pid) {
     loadCart();
 }
 
-// ======================================================
-// PHẦN 3: THANH TOÁN (EPIC 5)
-// ======================================================
 
 async function initCheckoutPage() {
     try {
@@ -289,9 +264,6 @@ async function initOrderSuccessPage() {
 }
 
 
-// ======================================================
-// PHẦN 4: NGƯỜI BÁN & ADMIN (EPIC 2 & 7)
-// ======================================================
 
 async function registerShop() {
     const name = document.getElementById('reg-name').value;
@@ -337,7 +309,6 @@ async function approveShop(id, action) {
     loadAdminShops();
 }
 
-// Epic 7: Thông báo Seller
 async function loadSellerNotifications() {
     const list = document.getElementById('seller-noti-list');
     const badge = document.getElementById('seller-noti-badge');
@@ -378,9 +349,6 @@ async function testSellerNoti(type) {
 }
 
 
-// ======================================================
-// PHẦN 5: THÔNG BÁO NGƯỜI DÙNG (EPIC 6)
-// ======================================================
 
 async function loadNotifications() {
     const list = document.getElementById('noti-list');
@@ -410,9 +378,6 @@ async function toggleNoti() {
     }
 }
 
-// ======================================================
-// PHẦN 6: TRANG CHI TIẾT SẢN PHẨM (EPIC 8)
-// ======================================================
 
 function changeImage(src) {
     document.getElementById('main-img').src = src;
@@ -444,7 +409,6 @@ function selectDetailVariant(vId, btn, stock) {
 }
 
 async function addToCartFromDetail(productId) {
-    // hasVariants là biến được truyền từ HTML (xem template product_detail.html)
     if (typeof hasVariants !== 'undefined' && hasVariants && !detailSelectedVariantId) {
         return alert("Vui lòng chọn phân loại hàng!");
     }
@@ -452,8 +416,6 @@ async function addToCartFromDetail(productId) {
     submitAddToCart(productId, qty, detailSelectedVariantId);
 }
 
-// PHẦN 9: HỒ SƠ NGƯỜI DÙNG (EPIC 9 - MỚI)
-// ======================================================
 
 let newAvatarBase64 = null; // Biến tạm lưu ảnh mới
 
@@ -464,12 +426,10 @@ function initProfilePage() {
     }
 }
 
-// MMK-171: Xử lý chọn file và Preview
 function handleFileSelect(event) {
     const file = event.target.files[0];
     if (!file) return;
 
-    // MMK-168: Kiểm tra định dạng & dung lượng
     const validTypes = ['image/jpeg', 'image/png', 'image/jpg'];
     if (!validTypes.includes(file.type)) {
         alert("Chỉ chấp nhận file ảnh JPG hoặc PNG!");
@@ -480,16 +440,14 @@ function handleFileSelect(event) {
         return;
     }
 
-    // Đọc file để preview (MMK-165)
     const reader = new FileReader();
     reader.onload = function(e) {
-        newAvatarBase64 = e.target.result; // Lưu chuỗi Base64
-        document.getElementById('avatar-img').src = newAvatarBase64; // Hiển thị preview ngay lập tức
+        newAvatarBase64 = e.target.result; 
+        document.getElementById('avatar-img').src = newAvatarBase64; 
     };
     reader.readAsDataURL(file);
 }
 
-// MMK-164, 169: Lưu hồ sơ lên server
 async function saveProfile() {
     const name = document.getElementById('profile-name').value;
     const phone = document.getElementById('profile-phone').value;
@@ -503,7 +461,6 @@ async function saveProfile() {
             phone: phone,
             address: address
         };
-        // Nếu có ảnh mới thì gửi kèm
         if (newAvatarBase64) {
             payload.avatar = newAvatarBase64;
         }
@@ -525,4 +482,105 @@ async function saveProfile() {
         console.error(e);
         alert("Lỗi kết nối server!");
     }
+}
+
+async function loadOrderHistory() {
+    const tbody = document.getElementById('order-history-list');
+    if (!tbody) return;
+
+    try {
+        const res = await fetch('/api/my-orders');
+        const orders = await res.json();
+
+        if (orders.length === 0) {
+            document.getElementById('empty-history').classList.remove('hidden');
+            return;
+        }
+
+        tbody.innerHTML = orders.map(o => `
+            <tr>
+                <td><a href="/order-tracking/${o.id}" style="font-weight:bold; color:#3498db">${o.id}</a></td>
+                <td>${o.created_at}</td>
+                <td style="color:red; font-weight:bold">${o.financials.total.toLocaleString()} đ</td>
+                <td>${translateStatus(o.status)}</td>
+                <td>
+                    <a href="/order-tracking/${o.id}" class="action-btn secondary" style="padding:5px 10px; text-decoration:none; font-size:12px">Chi tiết</a>
+                </td>
+            </tr>
+        `).join('');
+
+    } catch (e) { console.error(e); }
+}
+
+function translateStatus(status) {
+    const map = {
+        'pending': '<span style="color:orange">Chờ xác nhận</span>',
+        'confirmed': '<span style="color:blue">Đã xác nhận</span>',
+        'shipping': '<span style="color:purple">Đang giao</span>',
+        'delivered': '<span style="color:green">Giao thành công</span>',
+        'cancelled': '<span style="color:red">Đã hủy</span>'
+    };
+    return map[status] || status;
+}
+
+async function loadTrackingDetail() {
+    if (typeof TRACKING_ORDER_ID === 'undefined') return;
+
+    try {
+        const res = await fetch(`/api/order/${TRACKING_ORDER_ID}`);
+        const order = await res.json();
+
+        if (order.error) return alert("Không tìm thấy đơn hàng!");
+
+        document.getElementById('dt-id').innerText = order.id;
+        document.getElementById('dt-name').innerText = order.customer.name;
+        document.getElementById('dt-phone').innerText = order.customer.phone;
+        document.getElementById('dt-address').innerText = order.customer.address;
+        document.getElementById('dt-date').innerText = order.created_at;
+        document.getElementById('dt-total').innerText = order.financials.total.toLocaleString() + ' đ';
+
+        document.getElementById('dt-items').innerHTML = order.items.map(i => `
+            <div style="border-bottom:1px solid #eee; padding:5px 0; display:flex; justify-content:space-between">
+                <span>${i.product.name} x${i.qty}</span>
+                <span>${i.total_price.toLocaleString()} đ</span>
+            </div>
+        `).join('');
+
+        updateStepper(order.status);
+
+    } catch (e) { console.error(e); }
+}
+
+function updateStepper(status) {
+    ['pending', 'confirmed', 'shipping', 'delivered'].forEach(s => {
+        document.getElementById(`step-${s}`).classList.remove('active');
+    });
+
+    if (status === 'pending') document.getElementById('step-pending').classList.add('active');
+    if (status === 'confirmed') {
+        document.getElementById('step-pending').classList.add('active');
+        document.getElementById('step-confirmed').classList.add('active');
+    }
+    if (status === 'shipping') {
+        document.getElementById('step-pending').classList.add('active');
+        document.getElementById('step-confirmed').classList.add('active');
+        document.getElementById('step-shipping').classList.add('active');
+    }
+    if (status === 'delivered') {
+        document.querySelectorAll('.track-step').forEach(el => el.classList.add('active'));
+    }
+}
+
+async function simulateStatus(newStatus) {
+    if (!confirm(`Bạn có muốn chuyển đơn này sang trạng thái: ${newStatus}?`)) return;
+
+    await fetch('/api/order/update-status', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ order_id: TRACKING_ORDER_ID, status: newStatus })
+    });
+    
+    alert("Cập nhật thành công! Kiểm tra thông báo nhé.");
+    loadTrackingDetail();
+    loadNotifications();
 }

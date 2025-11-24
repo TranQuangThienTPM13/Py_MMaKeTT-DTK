@@ -27,21 +27,17 @@ def api_register():
     if not username or not email:
         return jsonify({"ok":False,"error":"username và email bắt buộc"}),400
     seller = SellerModel.create_seller(username=username, email=email, phone=phone)
-    # After create, perform auto-check
     SellerModel.autos_check_and_apply(seller["id"])
     return jsonify({"ok":True,"seller":seller})
 
-# simulate send verify code (just returns a code in response for demo)
 @auth_bp.route('/api/send-verify/<int:sid>', methods=['POST'])
 def api_send_verify(sid):
     code = random.randint(1000,9999)
-    # in real app send email/sms. Here we return code in response for demo
     SellerModel.add_notification(sid, "verify_code", f"Your code: {code}")
     return jsonify({"ok":True,"code":code})
 
 @auth_bp.route('/api/verify-email/<int:sid>', methods=['POST'])
 def api_verify_email(sid):
-    # in demo we assume correct code; mark verified
     s = SellerModel.verify_email(sid)
     if not s: return jsonify({"ok":False,"error":"seller not found"}),404
     SellerModel.autos_check_and_apply(sid)

@@ -13,10 +13,8 @@ MOCK_NOTIFICATIONS = [
     }
 ]
 
-# --- NGƯỜI BÁN (SELLER) - EPIC 7 ---
 MOCK_SELLER_NOTIFICATIONS = []
 
-# ================= KUV VỰC USER =================
 def get_notifications():
     return sorted(MOCK_NOTIFICATIONS, key=lambda x: x['id'], reverse=True)
 
@@ -40,7 +38,6 @@ def mark_read_all():
     for n in MOCK_NOTIFICATIONS:
         n['is_read'] = True
 
-# ================= KUV VỰC SELLER (EPIC 7) =================
 def get_seller_notifications():
     """Lấy danh sách thông báo cho người bán"""
     return sorted(MOCK_SELLER_NOTIFICATIONS, key=lambda x: x['id'], reverse=True)

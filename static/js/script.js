@@ -1,6 +1,3 @@
-//B1: tạo mảng chứa các sản phẩm
-
-//B2: tạo HTML cho từng sản phẩm
 function createProductElement(product)
 {
   const productItem = document.createElement('div')
@@ -29,7 +26,6 @@ function createProductElement(product)
   return productItem
 }
 
-//B3: chèn sản phẩm vào trang web
 
 
 document.addEventListener('DOMContentLoaded', function(){

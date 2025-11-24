@@ -1,6 +1,4 @@
 # model/user_client.py
-
-# Giả lập Database người dùng đang đăng nhập
 MOCK_USER = {
     "id": "U001",
     "name": "Nguyễn Văn Khách",

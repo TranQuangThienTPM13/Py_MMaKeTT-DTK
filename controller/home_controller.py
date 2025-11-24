@@ -3,7 +3,6 @@ from model.product import get_all_products, get_product_by_id
 
 home_bp = Blueprint('home', __name__)
 
-# --- ROUTE GIAO DIỆN (QUAN TRỌNG: Để vào được trang chủ) ---
 @home_bp.route('/')
 def home():
     return render_template('home.html')
@@ -57,9 +56,6 @@ def get_product_detail_api(id):
         return jsonify(p)
     return jsonify({"error": "Not found"}), 404
 
-# ... (Code cũ giữ nguyên) ...
-
-# --- DÁN THÊM VÀO ---
 @home_bp.route('/product/<id>')
 def product_detail_page(id):
     """MMK-147: Trang chi tiết sản phẩm"""
@@ -67,7 +63,6 @@ def product_detail_page(id):
     if not product:
         return "Sản phẩm không tồn tại", 404
         
-    # Mock thêm ảnh mặc định nếu sản phẩm chưa có list ảnh (để tránh lỗi template)
     if 'images' not in product or not product['images']:
         product['images'] = ["https://via.placeholder.com/500x500?text=No+Image"]
         

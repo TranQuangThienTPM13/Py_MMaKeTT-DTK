@@ -24,7 +24,7 @@ def api_reject(sid):
 @admin_bp.route('/api/manual-check/<int:sid>', methods=['POST'])
 def api_manual_check(sid):
     # simulate manual check action
-    action = request.form.get('action')  # approve/reject
+    action = request.form.get('action') 
     note = request.form.get('note')
     if action == 'approve':
         SellerModel.set_status(sid, "approved", note=note)

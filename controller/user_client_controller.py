@@ -1,7 +1,5 @@
 from flask import Blueprint, render_template, request, jsonify
 
-# --- CẬP NHẬT DÒNG NÀY ---
-# Import từ 'model.user_client' thay vì 'model.user'
 from model.user_client import get_current_user, update_user_profile
 
 user_bp = Blueprint('user', __name__)
@@ -19,7 +17,6 @@ def update_profile_api():
     """MMK-163, 169: API nhận dữ liệu ảnh và thông tin để lưu"""
     data = request.json
     
-    # MMK-168: Validate phía Server (Giả lập)
     if data.get('avatar') and len(data['avatar']) > 3 * 1024 * 1024: 
         return jsonify({"success": False, "message": "Ảnh quá lớn! Vui lòng chọn ảnh dưới 2MB."}), 400
 
